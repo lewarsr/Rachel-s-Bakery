@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Card</title>
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@3.x/dist/vuetify.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.x/css/materialdesignicons.min.css" rel="stylesheet">
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vuetify@3.x/dist/vuetify.min.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <v-app>
+            <v-main>
+                <!-- background image -->
+                <v-img :src="image" @click="findCoordinates"> </v-img>
+                <!-- button for cheet sheet -->
+                <v-btn style="position:absolute; z-index:1; left: 12%; top:20%;" @click="toggleOpenCloseReferenceCard">Cheat Sheet</v-btn>
+                <v-card v-if="showReferenceCard" style="position:absolute; z-index:1; left:12%; top:25%"> 
+                    <v-card-title>Baking Items</v-card-title> 
+                        <v-list>
+                        <v-list-item v-for="subject in subjects" :key="subject.bakingItem"> 
+                            <v-list-item-title> 
+                            {{ subject.bakingItem }}
+                            </v-list-item-title> 
+                            <v-list-item-subtitle> 
+                                {{ subject.AV1 }} {{ subject.AV2 }} {{ subject.AV3 }}
+                            </v-list-item-subtitle>
+                            </v-list-item> 
+                        </v-list> 
+                </v-card>
+
+ <!-- addiing a v-for to generate buttons and cards per subject -->
+                <v-sheet v-for="subject in subjects" :key="subject.bakingItem"> 
+                    
+                    <v-btn style="position:absolute; z-index:2;" :style="{ left: subject.buttonX, top: subject.buttonY}" @click="toggleOpenCloseGameplayCard(subject)">
+                        {{ subject.bakingItem }}
+                    </v-btn>
+
+                        <v-card v-if="subject.showGameplayCard.value" style="position:absolute; z-index:3;" :style="{ left: subject.cardX, top: subject.cardY}">
+                            <v-card-title>{{ subject.bakingItem }}</v-card-title>
+                            
+                            <!-- idk about this part... -->
+                            <v-btn @click="recordUserAction(subject, 'Whisk')"> Whisk </v-btn>
+                            <v-btn @click="recordUserAction(subject, 'Pour')"> Pour </v-btn>
+                            <v-btn @click="recordUserAction(subject, 'Bake')"> Bake </v-btn>
+                            <v-card-text>
+                                {{ subject.result.value }}
+                            </v-card-text> 
+                            <v-card-actions>
+                                <v-btn @click="validateResult(subject)">
+                                    <template v-slot:prepend>
+                                        <v-icon color="green">mdi-check</v-icon>
+                                    </template>
+                                Check your answer
+                                </v-btn>
+                            </v-card-actions>
+                        </v-card>
+                
+
+                </v-sheet>
+                <v-chip style="position: absolute; z-index: 1; left:0%; top:0%;">
+                    Goods Baked: {{ savedCount }}
+                </v-chip>
+
+            </v-main>
+        </v-app>
+    </div>
